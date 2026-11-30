@@ -134,7 +134,7 @@
       </trans-unit>
       <trans-unit id="UnsupportedRepositoryRemoteUrlScheme">
         <source>The URL of repository remote '{0}' uses the unsupported scheme '{2}': '{1}'.</source>
-        <target state="new">The URL of repository remote '{0}' uses the unsupported scheme '{2}': '{1}'.</target>
+        <target state="translated">L'URL del '{0}' remoto del repository usa lo schema non supportato '{2}': '{1}'.</target>
         <note />
       </trans-unit>
       <trans-unit id="UnsupportedRepositoryVersion">
@@ -144,7 +144,7 @@
       </trans-unit>
       <trans-unit id="UnsupportedSubmoduleUrlScheme">
         <source>The URL of submodule '{0}' uses the unsupported scheme '{2}': '{1}'.</source>
-        <target state="new">The URL of submodule '{0}' uses the unsupported scheme '{2}': '{1}'.</target>
+        <target state="translated">L'URL del modulo secondario '{0}' usa lo schema non supportato '{2}': '{1}'.</target>
         <note />
       </trans-unit>
       <trans-unit id="ValueOfIsNotValidConfigurationScope">
