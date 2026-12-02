@@ -107,6 +107,10 @@ internal sealed partial class GitRefTableReader(Stream stream) : IDisposable
                 return result;
             }
 
+            // Block padding is optional, even when the file has a nonzero block size. Padding consists of NUL bytes;
+            // otherwise the next block starts immediately after this block. In particular, log blocks are unaligned.
+            // https://git-scm.com/docs/reftable#_block_alignment
+            // https://git-scm.com/docs/reftable#_log_block_format
             var nextAlignedPosition = blockStartPosition + footer.Header.BlockSize;
             if (footer.Header.BlockSize > 0 && blockEndPosition < nextAlignedPosition && blockEndPosition < footer.Position)
             {
