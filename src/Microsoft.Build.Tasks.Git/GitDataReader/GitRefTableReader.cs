@@ -24,6 +24,7 @@ internal sealed partial class GitRefTableReader(Stream stream) : IDisposable
 
     private const byte BlockTypeRef = (byte)'r';
     private const byte BlockTypeIndex = (byte)'i';
+    private const byte BlockTypeLog = (byte)'g';
 
     private const int MinRefBlockSize =
         1 + // block_type
@@ -93,6 +94,9 @@ internal sealed partial class GitRefTableReader(Stream stream) : IDisposable
                 case BlockTypeIndex:
                     throw new InvalidDataException();
 
+                case BlockTypeLog:
+                    return null;
+
                 default:
                     return isFirstBlock ? throw new InvalidDataException() : null;
             }
@@ -103,9 +107,21 @@ internal sealed partial class GitRefTableReader(Stream stream) : IDisposable
                 return result;
             }
 
-            // If the file is unaligned the next block starts at the end of the current block,
-            // otherwise the current block is padded to block size and the next block starts after the padding.
-            blockStartPosition = footer.Header.BlockSize > 0 ? blockStartPosition + footer.Header.BlockSize : blockEndPosition;
+            // Block padding is optional, even when the file has a nonzero block size. Padding consists of NUL bytes;
+            // otherwise the next block starts immediately after this block. In particular, log blocks are unaligned.
+            // https://git-scm.com/docs/reftable#_block_alignment
+            // https://git-scm.com/docs/reftable#_log_block_format
+            var nextAlignedPosition = blockStartPosition + footer.Header.BlockSize;
+            if (footer.Header.BlockSize > 0 && blockEndPosition < nextAlignedPosition && blockEndPosition < footer.Position)
+            {
+                Position = blockEndPosition;
+                blockStartPosition = ReadByte() == 0 ? nextAlignedPosition : blockEndPosition;
+            }
+            else
+            {
+                blockStartPosition = blockEndPosition;
+            }
+
             if (blockStartPosition >= footer.Position)
             {
                 return null;
