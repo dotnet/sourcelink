@@ -219,10 +219,6 @@ When building via desktop `msbuild` (for example, in Visual Studio or with `MSBu
 | 11.0 and newer              | 18.11                                 |
 | 10.0 and older              | 16.0                                  |
 
-To build with MSBuild 17 (Visual Studio 2022), use the latest 10.0.4xx version of the Source Link packages.
-
-The MSBuild version requirement can't be expressed in NuGet package metadata. If the version of MSBuild is too old, the build fails with error MSB4062 stating that a Source Link task (such as `Microsoft.Build.Tasks.Git.LocateRepository`) could not be loaded.
-
 See [.NET SDK, MSBuild, and Visual Studio versioning](https://learn.microsoft.com/dotnet/core/porting/versioning-sdk-msbuild-vs) for the minimum version of MSBuild/Visual Studio supported by each version of the .NET SDK.
 
 ### Assembly informational version
