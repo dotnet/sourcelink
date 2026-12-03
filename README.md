@@ -212,7 +212,7 @@ Source Link supports classic .NET Framework projects as well as .NET SDK project
 
 ### MSBuild version requirements
 
-When building via desktop `msbuild` (for example, in Visual Studio or with `MSBuild.exe`), the Source Link packages need to be compatible with the version of MSBuild used, regardless of the target framework of the project. The packages contain MSBuild tasks that depend on MSBuild APIs that are only available in specific versions of MSBuild:
+When building via desktop `msbuild` (for example, in Visual Studio or with `MSBuild.exe`), the Source Link packages need to be compatible with the version of MSBuild used, regardless of the target framework of the project.
 
 | Source Link package version | Minimum MSBuild/Visual Studio version |
 |-----------------------------|---------------------------------------|
