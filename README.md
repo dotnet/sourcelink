@@ -208,7 +208,18 @@ The only feature currently supported is mapping of source files to the source re
 
 Source Link supports classic .NET Framework projects as well as .NET SDK projects, that is projects that import `Microsoft.NET.Sdk` (e.g. like so: `<Project Sdk="Microsoft.NET.Sdk">`). The project may target .NET, .NET Framework or .NET Standard. All PDB formats are supported: Portable, Embedded and Windows PDBs.
 
-[.NET 8 SDK](https://www.microsoft.com/net/download/dotnet/8.0) or newer is required for .NET SDK projects. If building via desktop `msbuild` you'll need version 16.0 or higher.
+[.NET 8 SDK](https://www.microsoft.com/net/download/dotnet/8.0) or newer is required for .NET SDK projects.
+
+### MSBuild version requirements
+
+When building via desktop `msbuild` (for example, in Visual Studio or with `MSBuild.exe`), the Source Link packages need to be compatible with the version of MSBuild used, regardless of the target framework of the project.
+
+| Source Link package version | Minimum MSBuild/Visual Studio version |
+|-----------------------------|---------------------------------------|
+| 11.0 and newer              | 18.11                                 |
+| 10.0 and older              | 16.0                                  |
+
+See [.NET SDK, MSBuild, and Visual Studio versioning](https://learn.microsoft.com/dotnet/core/porting/versioning-sdk-msbuild-vs) for the minimum version of MSBuild/Visual Studio supported by each version of the .NET SDK.
 
 ### Assembly informational version
 
