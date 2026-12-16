@@ -11,8 +11,8 @@
     <PackageReference Include="Microsoft.Build.Tasks.Core" />
     <PackageReference Include="NuGet.Versioning" />
     <PackageReference Include="xunit.Combinatorial" />
-    <PackageReference Include="xunit.assert" />
-    <PackageReference Include="xunit.core" />
+    <PackageReference Include="xunit.v3.assert" />
+    <PackageReference Include="xunit.v3.extensibility.core" />
   </ItemGroup>
 
   <PropertyGroup>
