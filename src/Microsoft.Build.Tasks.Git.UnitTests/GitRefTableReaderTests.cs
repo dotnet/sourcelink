@@ -1092,6 +1092,69 @@ public class GitRefTableReaderTests
         Assert.Null(objectName);
     }
 
+    /// <summary>
+    /// An unpadded final ref block is followed by unaligned log data containing arbitrary bytes at the next block boundary.
+    /// </summary>
+    [Theory]
+    [InlineData('i')]
+    [InlineData('r')]
+    [InlineData('\0')]
+    public void TryFindReference_UnpaddedRefBlockFollowedByLog(char byteAtBoundary)
+    {
+        var writer = new GitRefTableTestWriter();
+        var header = new GitRefTableReader.Header()
+        {
+            Size = 24,
+            BlockSize = 100,
+            ObjectNameFormat = ObjectNameFormat.Sha1
+        };
+
+        writer.WriteRefBlock(header, ("", "refs/heads/a", 0x01));
+        writer.WritePadding(header.BlockSize);
+        writer.WriteRefBlock(header: null, ("", "refs/heads/b", 0x02));
+
+        var logPosition = writer.Position;
+        writer.WriteBlock(header: null, 'g', (writer, _) =>
+        {
+            while (writer.Position <= 200)
+            {
+                writer.Stream.WriteByte(writer.Position == 200 ? (byte)byteAtBoundary : (byte)'x');
+            }
+        });
+        writer.WriteFooter(writer => writer.WriteHeader(header), 0, 0, 0, (ulong)logPosition, 0);
+
+        using var reader = Create(writer);
+        Assert.True(reader.TryFindReference("refs/heads/b", out var objectName, out var symRef));
+        Assert.Equal("0200000000000000000000000000000000000000", objectName);
+        Assert.Null(symRef);
+        Assert.False(reader.TryFindReference("HEAD", out objectName, out symRef));
+        Assert.Null(objectName);
+        Assert.Null(symRef);
+    }
+
+    /// <summary>
+    /// A table containing only log records has no references.
+    /// </summary>
+    [Fact]
+    public void TryFindReference_LogOnly()
+    {
+        var writer = new GitRefTableTestWriter();
+        var header = new GitRefTableReader.Header()
+        {
+            Size = 24,
+            BlockSize = 100,
+            ObjectNameFormat = ObjectNameFormat.Sha1
+        };
+
+        writer.WriteBlock(header, 'g', (writer, _) => writer.Stream.WriteByte(0));
+        writer.WriteFooter(writer => writer.WriteHeader(header), 0, 0, 0, (ulong)header.Size, 0);
+
+        using var reader = Create(writer);
+        Assert.False(reader.TryFindReference("HEAD", out var objectName, out var symRef));
+        Assert.Null(objectName);
+        Assert.Null(symRef);
+    }
+
     [Fact]
     public void TryFindReference_RefBlockFollowedByObjBlock()
     {
