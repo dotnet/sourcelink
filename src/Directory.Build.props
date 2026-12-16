@@ -8,8 +8,14 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <GenerateResxSource>true</GenerateResxSource>
     <PublishWindowsPdb>false</PublishWindowsPdb>
-    
+
     <IncludeSymbols Condition="'$(DebugType)' != 'embedded' and '$(UsingMicrosoftNoTargetsSdk)' != 'true'">true</IncludeSymbols>
+  </PropertyGroup>
+
+  <!-- xUnit v3 test projects are executables that host Microsoft.Testing.Platform. -->
+  <PropertyGroup Condition="'$(IsTestProject)' == 'true'">
+    <OutputType>Exe</OutputType>
+    <IsTestingPlatformApplication>true</IsTestingPlatformApplication>
   </PropertyGroup>
 
 </Project>
