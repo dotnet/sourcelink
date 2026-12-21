@@ -20,7 +20,7 @@ namespace TestUtilities
         public sealed class DotNetSdkAvailable : ExecutionCondition
         {
             public override bool ShouldSkip => s_dotnetSdkPath == null;
-            public override string SkipReason => "The location of dotnet SDK can't be determined (DOTNET_INSTALL_DIR environment variable is unset)";
+            public override string SkipReason => "The location of dotnet SDK can't be determined (DOTNET_INSTALL_DIR and DOTNET_HOST_PATH environment variables are unset)";
         }
 
         public readonly TempRoot Temp = new TempRoot();
@@ -94,9 +94,19 @@ public class TestClass
             static bool isDotNetInstallDirectory(string? dir)
                 => dir != null && File.Exists(Path.Combine(dir, s_dotnetExeName));
 
+            static string? getDirectoryName(string? path)
+                => string.IsNullOrEmpty(path) ? null : Path.GetDirectoryName(path);
+
+            // DOTNET_INSTALL_DIR is set by Arcade build scripts.
+            // DOTNET_HOST_PATH is set by the dotnet CLI (e.g. when running tests via dotnet test).
             var dotnetInstallDir =
-                new[] { Environment.GetEnvironmentVariable("DOTNET_INSTALL_DIR") }.Concat(Environment.GetEnvironmentVariable("PATH")!.Split(Path.PathSeparator)).
-                FirstOrDefault(isDotNetInstallDirectory);
+                new[]
+                {
+                    Environment.GetEnvironmentVariable("DOTNET_INSTALL_DIR"),
+                    getDirectoryName(Environment.GetEnvironmentVariable("DOTNET_HOST_PATH")),
+                }
+                .Concat(Environment.GetEnvironmentVariable("PATH")!.Split(Path.PathSeparator))
+                .FirstOrDefault(isDotNetInstallDirectory);
 
             if (dotnetInstallDir != null)
             {

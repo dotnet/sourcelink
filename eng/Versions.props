@@ -11,6 +11,7 @@
 
     <!-- Arcade features -->
     <UsingToolSymbolUploader>true</UsingToolSymbolUploader>
+    <TestRunnerName>XUnitV3</TestRunnerName>
   </PropertyGroup>
 
   <PropertyGroup>
