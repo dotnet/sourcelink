@@ -1,28 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Dependencies>
-  <Source Uri="https://github.com/dotnet/dotnet" Mapping="sourcelink" Sha="351fa15b371ee83cb0c02d63d66a864943460240" BarId="342946" />
+  <Source Uri="https://github.com/dotnet/dotnet" Mapping="sourcelink" Sha="4ac4506da7e7db9facd8a4c9b5796e5658dbae32" BarId="346199" />
   <ProductDependencies>
     <Dependency Name="System.CommandLine" Version="3.0.2">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>351fa15b371ee83cb0c02d63d66a864943460240</Sha>
+      <Sha>4ac4506da7e7db9facd8a4c9b5796e5658dbae32</Sha>
     </Dependency>
     <Dependency Name="System.IO.Hashing" Version="11.0.2">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>351fa15b371ee83cb0c02d63d66a864943460240</Sha>
+      <Sha>4ac4506da7e7db9facd8a4c9b5796e5658dbae32</Sha>
     </Dependency>
     <Dependency Name="System.Security.Cryptography.Xml" Version="11.0.2">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>351fa15b371ee83cb0c02d63d66a864943460240</Sha>
+      <Sha>4ac4506da7e7db9facd8a4c9b5796e5658dbae32</Sha>
     </Dependency>
     <Dependency Name="System.Text.Json" Version="11.0.2">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>351fa15b371ee83cb0c02d63d66a864943460240</Sha>
+      <Sha>4ac4506da7e7db9facd8a4c9b5796e5658dbae32</Sha>
     </Dependency>
   </ProductDependencies>
   <ToolsetDependencies>
-    <Dependency Name="Microsoft.DotNet.Arcade.Sdk" Version="11.0.0-beta.26573.119">
+    <Dependency Name="Microsoft.DotNet.Arcade.Sdk" Version="11.0.0-beta.26616.125">
       <Uri>https://github.com/dotnet/dotnet</Uri>
-      <Sha>351fa15b371ee83cb0c02d63d66a864943460240</Sha>
+      <Sha>4ac4506da7e7db9facd8a4c9b5796e5658dbae32</Sha>
     </Dependency>
   </ToolsetDependencies>
 </Dependencies>
